@@ -103,6 +103,19 @@ CORS_ALLOW_ALL_ORIGINS = True  # Only for development
 # Redis settings
 REDIS_URL = os.getenv('REDIS_URL', 'redis://localhost:6379/0')
 
+# Feature Flags Cache settings
+FEATURE_FLAGS_CACHE = {
+    'REDIS_URL': REDIS_URL,
+    'TTL': {
+        'flags': int(os.getenv('CACHE_TTL_FLAGS', '300')),  # 5 минут для списка флагов
+        'evaluation': int(os.getenv('CACHE_TTL_EVALUATION', '60')),  # 1 минута для оценок
+        'environment': int(os.getenv('CACHE_TTL_ENVIRONMENT', '600')),  # 10 минут для окружений
+    },
+    'MAX_CONNECTIONS': int(os.getenv('REDIS_MAX_CONNECTIONS', '20')),
+    'RETRY_ON_TIMEOUT': True,
+    'ENABLED': os.getenv('CACHE_ENABLED', 'True').lower() == 'true',
+}
+
 # Celery settings
 CELERY_BROKER_URL = REDIS_URL
 CELERY_RESULT_BACKEND = REDIS_URL
